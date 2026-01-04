@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+*.vs/
+.vscode/
+*.cache
+
+# macOS
+.DS_Store
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/

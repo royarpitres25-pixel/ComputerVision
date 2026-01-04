@@ -1,0 +1,29 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Program {
+}
+
+class CameraCapture {
+  - VideoCapture capture
+  + CameraCapture(int cameraIndex = 0)
+  + bool TryReadFrame(out Mat frame)
+  + void Dispose()
+}
+
+class FaceDetector {
+  - CascadeClassifier cascade
+  + FaceDetector(string? cascadePath = null)
+  + Rect[] DetectFaces(Mat bgrImage)
+  + Mat DrawDetections(Mat image, Rect[] faces)
+}
+
+class Utils {
+  + static Task DownloadFileAsync(string url, string destinationPath)
+}
+
+Program --> CameraCapture : uses
+Program --> FaceDetector : uses
+FaceDetector --> Utils : uses
+
+@enduml
